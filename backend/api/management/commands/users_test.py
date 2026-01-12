@@ -8,6 +8,7 @@ class Command(BaseCommand):
         # create test users 
         usernames = ['yugi', 'yusei']
         
-        if User.objects.count() < 1:
+        if User.objects.count() < 2:
             for user in usernames:
                 User.objects.create_user(username=user, password=f'test_{user}')
+            print('Users created successfully')
